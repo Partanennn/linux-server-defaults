@@ -1,0 +1,6 @@
+- hosts: servers
+  become: true
+  roles:
+    - user
+    - firewall
+    - nice-to-haves

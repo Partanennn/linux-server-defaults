@@ -1,0 +1,22 @@
+users:
+  - default
+  - name: jorma
+    groups: sudo
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIkTOYJut+InyNbbTcVUdDYQ4jiMdXVzM307hDN/Jduq partanenaleksi@pm.me
+
+package_update: true
+
+packages:
+  - python3
+  - sudo
+  - acl
+  - git
+  - curl
+  - tree
+  - neovim
+
+ssh_pwauth: false

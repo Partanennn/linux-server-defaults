@@ -1,0 +1,31 @@
+- name: Create sudoless group
+  group:
+    name: "sudoless"
+    state: present
+
+- name: Create jorma, our sudomaster and ssh stuff
+  user:
+    name: "jorma"
+    create_home: true
+    generate_ssh_key: true
+    ssh_key_type: ed25519
+    ssh_key_file: .ssh/id_ed25519
+    ssh_key_comment: jorma_the_sudomaster
+    state: present
+    groups: ["sudoless", "sudo", "adm"]
+
+- name: Copy main node ssh key
+  copy:
+    dest: /home/jorma/.ssh/
+    src: "authorized_keys"
+    owner: "jorma"
+    group: "jorma"
+    mode: "0664"
+
+- name: Make sudo passwordless
+  copy:
+    dest: "/etc/sudoers.d/sudoless"
+    content: "%sudoless ALL = (ALL) NOPASSWD: ALL\n"
+    owner: "root"
+    group: "root"
+    mode: "0644"
