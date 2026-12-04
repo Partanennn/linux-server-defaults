@@ -2,7 +2,7 @@
 Defaults to harden a linux server.
 
 ## cloud-init.yml
-Default user for cloud servers that is used in ansible.
+Default user for cloud servers that is used in ansible roles as sudo user.
 
 ## Roles
 
