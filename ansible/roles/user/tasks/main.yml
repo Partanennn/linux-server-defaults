@@ -29,3 +29,19 @@
     owner: "root"
     group: "root"
     mode: "0644"
+
+- name: Copy .bashrc
+  copy:
+    dest: "/home/{{ user }}/"
+    src: ".bashrc"
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: "0644"
+
+- name: Copy .bash_aliases
+  copy:
+    dest: "/home/{{ user }}/"
+    src: ".bash_aliases"
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: "0644"
