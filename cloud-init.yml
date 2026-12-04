@@ -1,3 +1,5 @@
+#cloud-config
+package_update: true
 users:
   - default
   - name: jorma
@@ -6,9 +8,7 @@ users:
     sudo: "ALL=(ALL) NOPASSWD:ALL"
     lock_passwd: true
     ssh_authorized_keys:
-      - ssh-ed25519 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIkTOYJut+InyNbbTcVUdDYQ4jiMdXVzM307hDN/Jduq partanenaleksi@pm.me
-
-package_update: true
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIkTOYJut+InyNbbTcVUdDYQ4jiMdXVzM307hDN/Jduq partanenaleksi@pm.me
 
 packages:
   - python3

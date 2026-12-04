@@ -3,23 +3,23 @@
     name: "sudoless"
     state: present
 
-- name: Create jorma, our sudomaster and ssh stuff
+- name: Create {{ user }}, our sudomaster and ssh stuff
   user:
-    name: "jorma"
+    name: "{{ user }}"
     create_home: true
     generate_ssh_key: true
     ssh_key_type: ed25519
     ssh_key_file: .ssh/id_ed25519
-    ssh_key_comment: jorma_the_sudomaster
+    ssh_key_comment: "{{ user }}_the_sudomaster"
     state: present
     groups: ["sudoless", "sudo", "adm"]
 
 - name: Copy main node ssh key
   copy:
-    dest: /home/jorma/.ssh/
+    dest: "/home/{{ user }}/.ssh/"
     src: "authorized_keys"
-    owner: "jorma"
-    group: "jorma"
+    owner: "{{ user }}"
+    group: "{{ user }}"
     mode: "0664"
 
 - name: Make sudo passwordless
