@@ -14,7 +14,7 @@ Default user for cloud servers that is used in ansible.
 - Copies master node public ssh key to jorma
 - Makes sudo passwordless for group sudoless
 
-### firewall
+### firewall (WIP)
 
 - Installs ufw
 - Opens port 22/ssh
@@ -23,6 +23,6 @@ Default user for cloud servers that is used in ansible.
 - Enables firewall
 - Restarts firewall
 
-### nice-to-haves
+### nice-to-haves (WIP)
 
 - Installs git, tree, openssh-server, neovim
